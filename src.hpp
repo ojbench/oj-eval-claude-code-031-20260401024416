@@ -115,6 +115,10 @@ public:
         return int(*this) + other;
     }
 
+    int operator+(const pylist& other) const {
+        return int(*this) + int(other);
+    }
+
     int operator-(int other) const {
         return int(*this) - other;
     }
