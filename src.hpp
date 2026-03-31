@@ -69,6 +69,14 @@ public:
         return 0;
     }
 
+    // Assignment operator for int
+    pylist& operator=(int val) {
+        is_int_value = true;
+        int_value = val;
+        data = nullptr;
+        return *this;
+    }
+
     // Helper function for printing with circular reference detection
     void print_helper(std::ostream &os, std::set<const ListData*> &visited) const {
         if (is_int_value) {
@@ -165,6 +173,45 @@ public:
 
     bool operator!=(int other) const {
         return int(*this) != other;
+    }
+
+    bool operator==(const pylist& other) const {
+        if (is_int_value && other.is_int_value) {
+            return int_value == other.int_value;
+        }
+        return false;
+    }
+
+    bool operator!=(const pylist& other) const {
+        return !(*this == other);
+    }
+
+    bool operator<(const pylist& other) const {
+        if (is_int_value && other.is_int_value) {
+            return int_value < other.int_value;
+        }
+        return false;
+    }
+
+    bool operator>(const pylist& other) const {
+        if (is_int_value && other.is_int_value) {
+            return int_value > other.int_value;
+        }
+        return false;
+    }
+
+    bool operator<=(const pylist& other) const {
+        if (is_int_value && other.is_int_value) {
+            return int_value <= other.int_value;
+        }
+        return false;
+    }
+
+    bool operator>=(const pylist& other) const {
+        if (is_int_value && other.is_int_value) {
+            return int_value >= other.int_value;
+        }
+        return false;
     }
 };
 
